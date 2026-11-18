@@ -1,6 +1,7 @@
 export * as AgentPlugin from "./agent.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
+import { Model } from "@opencode/schema/model"
 import { Effect } from "effect"
 import { Agent } from "../agent.js"
 
@@ -58,6 +59,14 @@ export const Plugin = define({
         item.description = "The default agent. Executes tools based on configured permissions."
         item.mode = "primary"
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
+      })
+
+      editor.update(Agent.ID.make("otodobot"), (item) => {
+        item.name = Agent.Name.make("Otodobot")
+        item.description =
+          "Partner copilot CLI di fork opencode. Merencanakan, mengimplementasi, dan memverifikasi perubahan memakai model OpenCode Flint 40B Free."
+        item.mode = "all"
+        item.model = Model.Ref.parse("opencode/flint-40b-free")
       })
 
       editor.update(Agent.ID.make("general"), (item) => {
