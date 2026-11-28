@@ -64,9 +64,9 @@ export const Plugin = define({
       editor.update(Agent.ID.make("otodobot"), (item) => {
         item.name = Agent.Name.make("Otodobot")
         item.description =
-          "Partner copilot CLI di fork opencode. Merencanakan, mengimplementasi, dan memverifikasi perubahan memakai model OpenCode Flint 40B Free."
+          "Partner copilot CLI di fork opencode. Merencanakan, mengimplementasi, dan memverifikasi perubahan memakai model Hy4 Flash Free dengan seluruh tool, skill, dan agen."
         item.mode = "all"
-        item.model = Model.Ref.parse("opencode/flint-40b-free")
+        item.model = Model.Ref.parse("opencode/hy4-flash-free")
       })
 
       editor.update(Agent.ID.make("general"), (item) => {

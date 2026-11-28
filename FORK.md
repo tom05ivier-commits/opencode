@@ -8,8 +8,8 @@ Fork ini berbasis **OpenCode v2.4.2** (tag upstream `v2.4.2`) dengan tambahan be
 
 ## Setingan global di perangkat ini
 
-- `~/.config/opencode/agent/otodobot.md`: agen `otodobot` tersedia di semua proyek.
-- `~/.config/opencode/opencode.json`: menambahkan `timezone: Asia/Jakarta` dan override agen `otodobot` (mode `all`, model `opencode/flint-40b-free`). File asli dicadangkan sebagai `opencode.json.bak-v242-*`.
+- `~/.config/opencode/agent/otodobot.md`: agen `otodobot` tersedia di semua proyek, memakai `opencode/hy4-flash-free`, dengan akses tool/skill/subagent/websearch.
+- `~/.config/opencode/opencode.json`: model default `opencode/hy4-flash-free`, `timezone: Asia/Jakarta`, override capability model Hy4 (tool, reasoning dengan variant `none`–`max`, temperature) dan override agen `otodobot`. File asli dicadangkan sebagai `opencode.json.bak-*`.
 - `~/.opencode/bin/opencode-v242`: wrapper untuk menjalankan fork dari source.
 
 ## Verifikasi
