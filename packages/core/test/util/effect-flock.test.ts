@@ -247,7 +247,8 @@ describe("util.effect-flock", () => {
   it.live(
     "fails on unwritable lock roots",
     Effect.gen(function* () {
-      if (process.platform === "win32") return
+      // root ignores directory mode bits, so this assertion only makes sense for unprivileged users.
+      if (process.platform === "win32" || process.getuid?.() === 0) return
       const flock = yield* EffectFlock.Service
       const tmp = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("eflock-test-")))).path
       const dir = path.join(tmp, "locks")

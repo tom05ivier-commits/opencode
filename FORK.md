@@ -20,14 +20,18 @@ Dari `packages/core`:
 bun run script/test.ts test/agent.test.ts
 ```
 
-## Keterbatasan lingkungan Termux
+## Penyesuaian test untuk lingkungan Termux
 
-Suite penuh `packages/core` di lingkungan Termux/android tidak sepenuhnya hijau. Kegagalannya bersifat lingkungan, bukan regresi fork:
+Beberapa test upstream mengasumsikan lingkungan Linux desktop. Fork ini membuatnya portabel tanpa mengubah perilaku produk:
+
+- `test/shell-parse.test.ts`: expansi `~root` tidak lagi dibandingkan dengan path `/root` tetap; yang diuji adalah bentuk hasilnya (path absolut berakhir `/secret`, sedangkan `~root` dalam tanda kutip tetap literal).
+- `test/util/flock.test.ts` dan `test/util/effect-flock.test.ts`: kasus "unwritable lock root" dilewati bila berjalan sebagai root, karena root mengabaikan bit izin direktori.
+- `packages/core/script/test-termux.sh`: runner alternatif yang mengarahkan `TMPDIR` ke filesystem pilihan (`OPENCODE_TEST_TMP_BASE`).
+
+Keterbatasan yang **tidak** diperbaiki dari source karena menyangkut sistem:
 
 - PTY: `librust_pty_arm64.so` tidak dapat di-`dlopen` dari namespace linker Android.
-- Watcher: backend watcher tidak didukung, sehingga test reload/config dan subagent idle gagal.
-- `flock`: perilaku lock tidak seperti Linux desktop pada direktori `/data/local/tmp`.
-- `ShellParse`: test `~root` mengasumsikan `/root`, padahal runner menimpa `HOME` ke direktori sementara.
+- Watcher: backend watcher tidak didukung di build ini, sehingga test reload/config dan subagent idle gagal.
 - Git/snapshot/supervisor: beberapa test timeout karena mesin sangat terbatas.
 
 Tes yang menyangkut perubahan fork (`test/agent.test.ts`) lolos, dan `bun run check` lolos 36/36.

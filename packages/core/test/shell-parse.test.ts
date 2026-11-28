@@ -161,10 +161,10 @@ describe("ShellParse", () => {
       const rootHome = await Effect.runPromise(
         ShellParse.scan("cd ~root/secret && cd '~root'", "/bin/bash", "/workspace"),
       )
-      expect(rootHome.directories).toEqual([
-        process.platform === "darwin" ? "/var/root/secret" : "/root/secret",
-        "~root",
-      ])
+      // The home of `root` comes from the user database, which is not /root on every Unix
+      // (for example Termux). Assert the expansion shape instead of a fixed path.
+      expect(rootHome.directories).toEqual([expect.stringMatching(/^.+\/secret$/), "~root"])
+      expect(path.isAbsolute(rootHome.directories[0] ?? "")).toBe(true)
 
       const tildeForms = await Effect.runPromise(
         ShellParse.scan(
