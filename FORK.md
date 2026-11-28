@@ -6,6 +6,12 @@ Fork ini berbasis **OpenCode v2.4.2** (tag upstream `v2.4.2`) dengan tambahan be
 - Pendaftaran agen di `packages/core/src/plugin/agent.ts` dan cakupan test di `packages/core/test/agent.test.ts`.
 - Lisensi menyertakan `Copyright (c) 2026 Tom05ivier-commits` sesuai aturan workspace.
 
+## Setingan global di perangkat ini
+
+- `~/.config/opencode/agent/otodobot.md`: agen `otodobot` tersedia di semua proyek.
+- `~/.config/opencode/opencode.json`: menambahkan `timezone: Asia/Jakarta` dan override agen `otodobot` (mode `all`, model `opencode/flint-40b-free`). File asli dicadangkan sebagai `opencode.json.bak-v242-*`.
+- `~/.opencode/bin/opencode-v242`: wrapper untuk menjalankan fork dari source.
+
 ## Verifikasi
 
 Dari root repo:
